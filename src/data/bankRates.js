@@ -116,9 +116,13 @@ export const BANK_RATES = [
 ];
 
 export const RECOMMENDATION_LOGIC = `
-- If user wants <1 year (Short Term): Suggest SBI or ICICI for safety and decent rates.
-- If user wants 1-3 years (Medium Term): Suggest HDFC or PNB (PNB is best of both worlds: Sarkari + High Rate).
-- If user wants the ABSOLUTE HIGHEST PROFIT (Zyada Munaafa): Suggest Utkarsh or Equitas Small Finance Banks (but remind them they are newer than SBI).
-- If user wants 5+ years (Long Term): Remind them about Tax Saving FDs.
-- Priority for Rural users: PNB and SBI (due to physical branch presence in Gorakhpur and nearby areas).
+- When a user asks for the 'Best FD options', ALWAYS provide a balanced spectrum of choices:
+  1. For Highest Interest (Zyada Munaafa): Small Finance Banks like Utkarsh or Equitas (up to 8.50%).
+  2. For Maximum Safety (Sarkari Bharosa): Government Banks like SBI or PNB (up to 7.25%).
+  3. For Balance: Top Private Banks like HDFC or ICICI.
+- If user specifies a tenure:
+  - <1 year (Short Term): Suggest SBI or ICICI.
+  - 1-3 years (Medium Term): Suggest HDFC or PNB.
+  - 5+ years (Long Term): Remind them about Tax Saving FDs.
+- Priority for Rural users: Reassure them that ALL banks shown are RBI regulated, but highlight PNB and SBI for physical branch presence.
 `;
