@@ -4,6 +4,7 @@ import { startListening, stopListening, speak, stopSpeaking, isVoiceSupported } 
 import { renderCalculator } from './src/components/Calculator.js';
 import { renderBookingFlow } from './src/components/BookingFlow.js';
 import { renderComparator } from './src/components/Comparator.js';
+import { BANK_RATES } from './src/data/bankRates.js';
 
 // DOM Elements
 const chatContainer = document.getElementById('chat-container');
@@ -228,11 +229,36 @@ async function handleUserInput(text) {
     return;
   }
   
-  const bookingKeywords = ['book', 'apply', 'khata', 'application', 'kholna', 'shuru', 'start'];
+  // Check for specific bank selections in user input
+  let detectedBank = null;
+  const bankKeywords = [
+    { keys: ['sbi', 'state bank'], name: 'State Bank of India (SBI)' },
+    { keys: ['pnb', 'punjab'], name: 'Punjab National Bank (PNB)' },
+    { keys: ['hdfc'], name: 'HDFC Bank' },
+    { keys: ['icici'], name: 'ICICI Bank' },
+    { keys: ['axis'], name: 'Axis Bank' },
+    { keys: ['bob', 'baroda'], name: 'Bank of Baroda (BoB)' },
+    { keys: ['canara'], name: 'Canara Bank' },
+    { keys: ['yes bank', 'yes'], name: 'YES Bank' },
+    { keys: ['utkarsh'], name: 'Utkarsh Small Finance Bank' },
+    { keys: ['equitas'], name: 'Equitas Small Finance Bank' },
+    { keys: ['au small', 'au bank'], name: 'AU Small Finance Bank' }
+  ];
+
+  for (const b of bankKeywords) {
+    if (b.keys.some(k => lowerText.includes(k))) {
+      detectedBank = b.name;
+      break;
+    }
+  }
+
+  const bookingKeywords = ['book', 'apply', 'khata', 'application', 'kholna', 'shuru', 'start', 'choose', 'select', 'chahiye', 'karna hai', 'mera kar do', 'ismein', 'yes'];
+  
+  // Only trigger if there's an explicit booking intent (don't trigger just because a bank was mentioned)
   if (bookingKeywords.some(k => lowerText.includes(k))) {
     appendMessage('bot', lang === 'hinglish' ? "Zaroor! Main aapka booking process shuru kar raha hoon." : "ज़रूर! मैं आपकी बुकिंग प्रक्रिया शुरू कर रहा हूँ।");
     setTimeout(() => {
-      openBookingFlowModal();
+      openBookingFlowModal(detectedBank);
     }, 1000);
     return;
   }
