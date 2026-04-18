@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Bandhu | Your Local FD Expert</title>
+    <meta name="description" content="Simple, voice-first FD advisor for semi-rural India. Understand Fixed Deposits in your own language." />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="glass" style="position: sticky; top: 0; z-index: 100; padding: 16px 0;">
+      <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div style="width: 32px; height: 32px; background: var(--color-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+            <span style="font-weight: 700; color: var(--color-white);">B</span>
+          </div>
+          <h1 style="font-size: 1.25rem; color: var(--color-secondary);"><span id="header-logo">Bandhu</span></h1>
+        </div>
+        <p id="header-tagline" class="sr-only">Your Local FD Expert</p>
+        
+        <select id="lang-select" style="padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid #ddd; font-family: 'Inter', sans-serif;">
+          <option value="hinglish">Hinglish</option>
+          <option value="hindi">हिन्दी (Hindi)</option>
+          <option value="bhojpuri">भोजपुरी (Bhojpuri)</option>
+          <option value="telugu">తెలుగు (Telugu)</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main style="flex: 1; display: flex; flex-direction: column;">
+      <!-- Chat Display -->
+      <div id="chat-container" class="container" style="flex: 1; padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto;">
+        <!-- Welcome Message will be injected via JS -->
+      </div>
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <div class="glass" style="position: sticky; bottom: 0; padding: 24px 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0;">
+      <div class="container" style="display: flex; align-items: center; gap: 12px;">
+        <input type="text" id="chat-input" placeholder="Yahan likhiye..." style="flex: 1; padding: 16px; border-radius: var(--radius-md); border: 1px solid #eee; background: white; outline: none; font-size: 1rem;">
+        <button id="send-btn" class="btn-voice" style="margin-right: 8px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+
+        <button id="voice-btn" class="btn-voice" aria-label="Voice Search">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+        </button>
+      </div>
+      </div>
+    </div>
+
+    <!-- Modals for Calculator / Booking (Hidden by default) -->
+    <div id="calculator-modal" class="glass" style="display: none; position: fixed; inset: 0; z-index: 1000; padding: 20px; overflow-y: auto; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px);">
+      <!-- Content injected via JS -->
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
