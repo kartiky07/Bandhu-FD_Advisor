@@ -229,40 +229,6 @@ async function handleUserInput(text) {
     return;
   }
   
-  // Check for specific bank selections in user input
-  let detectedBank = null;
-  const bankKeywords = [
-    { keys: ['sbi', 'state bank'], name: 'State Bank of India (SBI)' },
-    { keys: ['pnb', 'punjab'], name: 'Punjab National Bank (PNB)' },
-    { keys: ['hdfc'], name: 'HDFC Bank' },
-    { keys: ['icici'], name: 'ICICI Bank' },
-    { keys: ['axis'], name: 'Axis Bank' },
-    { keys: ['bob', 'baroda'], name: 'Bank of Baroda (BoB)' },
-    { keys: ['canara'], name: 'Canara Bank' },
-    { keys: ['yes bank', 'yes'], name: 'YES Bank' },
-    { keys: ['utkarsh'], name: 'Utkarsh Small Finance Bank' },
-    { keys: ['equitas'], name: 'Equitas Small Finance Bank' },
-    { keys: ['au small', 'au bank'], name: 'AU Small Finance Bank' }
-  ];
-
-  for (const b of bankKeywords) {
-    if (b.keys.some(k => lowerText.includes(k))) {
-      detectedBank = b.name;
-      break;
-    }
-  }
-
-  const bookingKeywords = ['book', 'apply', 'khata', 'application', 'kholna', 'shuru', 'start', 'choose', 'select', 'chahiye', 'karna hai', 'mera kar do', 'ismein', 'yes'];
-  
-  // Only trigger if there's an explicit booking intent (don't trigger just because a bank was mentioned)
-  if (bookingKeywords.some(k => lowerText.includes(k))) {
-    appendMessage('bot', lang === 'hinglish' ? "Zaroor! Main aapka booking process shuru kar raha hoon." : "ज़रूर! मैं आपकी बुकिंग प्रक्रिया शुरू कर रहा हूँ।");
-    setTimeout(() => {
-      openBookingFlowModal(detectedBank);
-    }, 1000);
-    return;
-  }
-
   // Show typing indicator
   const typingDiv = document.createElement('div');
   typingDiv.className = 'bot-msg glass';
@@ -274,9 +240,24 @@ async function handleUserInput(text) {
   // AI Response
   const response = await getChatResponse(text, langSelect.value);
   
-  // Remove typing indicator and show response
+  // Remove typing indicator
   chatContainer.removeChild(typingDiv);
-  appendMessage('bot', response);
+
+  // AI-Driven Intent Detection
+  let displayResponse = response;
+  const actionMatch = response.match(/\[ACTION:BOOK\|(.*?)\]/);
+  
+  if (actionMatch) {
+    displayResponse = response.replace(actionMatch[0], '').trim();
+    const detectedBankCode = actionMatch[1];
+    
+    // Trigger Booking Flow after a short delay
+    setTimeout(() => {
+      openBookingFlowModal(detectedBankCode === 'NONE' ? null : detectedBankCode);
+    }, 1500);
+  }
+
+  appendMessage('bot', displayResponse);
 }
 
 // Event Listeners
@@ -341,6 +322,8 @@ function openBookingFlowModal(preSelectedBank = null) {
     justify-content: center; 
     background: rgba(0,0,0,0.6);
     backdrop-filter: blur(4px);
+    overflow-y: auto;
+    padding: 20px 0;
   `;
   document.body.appendChild(bookingModal);
   renderBookingFlow('booking-modal', langSelect.value, preSelectedBank);

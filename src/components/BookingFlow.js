@@ -42,7 +42,7 @@ const BOOKING_STRINGS = {
       roadmap: [
         { icon: "📝", title: "Form Submit", desc: "Aapki jankari bank Mitra tak pahunch gayi hai." },
         { icon: "📞", title: "Bank Mitra Call", desc: "Agli 24 hours mein bank se call aayega." },
-        { icon: "✅", title: "Paisa Safe", desc: "Visit skip karke ghar baithe FD finalize karein." }
+        { icon: "✅", title: "Paisa Safe", desc: "Apka paisa RBI ke niyam anusaar 100% safe hai." }
       ],
       closeBtn: "Done"
     },
@@ -86,7 +86,7 @@ const BOOKING_STRINGS = {
       roadmap: [
         { icon: "📝", title: "फॉर्म सबमिट", desc: "आपकी जानकारी बैंक मित्र तक पहुँच गई है।" },
         { icon: "📞", title: "बैंक मित्र कॉल", desc: "अगले 24 घंटों में बैंक से कॉल आएगा।" },
-        { icon: "✅", title: "पैसा सुरक्षित", desc: "घर बैठे अपनी FD फाइनल करें।" }
+        { icon: "✅", title: "पैसा सुरक्षित", desc: "आपका पैसा RBI के नियमों के अनुसार 100% सुरक्षित है।" }
       ],
       closeBtn: "हो गया"
     },
@@ -130,7 +130,7 @@ const BOOKING_STRINGS = {
       roadmap: [
         { icon: "📝", title: "फॉर्म सबमिट", desc: "रउआ जानकारी बैंक मित्र लगे पहुँच गइल बा।" },
         { icon: "📞", title: "बैंक मित्र कॉल", desc: "अगला 24 घंटा में बैंक से कॉल आई।" },
-        { icon: "✅", title: "paisa सुरक्षित", desc: "घर बइठे आपन FD फाइनल करीं।" }
+        { icon: "✅", title: "paisa सुरक्षित", desc: "रउआ पइसा RBI के नियम के अनुसार 100% सुरक्षित बा।" }
       ],
       closeBtn: "हो गइल"
     },
@@ -174,7 +174,7 @@ const BOOKING_STRINGS = {
       roadmap: [
         { icon: "📝", title: "ఫారమ్ సమర్పించబడింది", desc: "మీ సమాచారం బ్యాంక్ మిత్రకు చేరింది." },
         { icon: "📞", title: "బ్యాంక్ మిత్ర కాల్", desc: "తదుపరి 24 గంటల్లో బ్యాంక్ నుండి కాల్ వస్తుంది." },
-        { icon: "✅", title: "డబ్బు సురక్షితం", desc: "ఇంటి నుండే మీ FD ని పూర్తి చేయండి." }
+        { icon: "✅", title: "డబ్బు సురక్షితం", desc: "మీ డబ్బు RBI నిబంధనల ప్రకారం 100% సురక్షితం." }
       ],
       closeBtn: "పూర్తయింది"
     },
@@ -190,8 +190,18 @@ export function renderBookingFlow(containerId, lang = 'hinglish', preSelectedBan
   container.style.alignItems = 'center';
   container.style.justifyContent = 'flex-start'; // Start from top for scrolling
 
-  let currentStep = preSelectedBank ? 2 : 1;
-  let selectedBank = preSelectedBank || BANK_RATES[0].name;
+  let selectedBank = BANK_RATES[0].name;
+  let currentStep = 1;
+
+  if (preSelectedBank) {
+    const foundBank = BANK_RATES.find(b => 
+      b.name.toLowerCase().includes(preSelectedBank.toLowerCase())
+    );
+    if (foundBank) {
+      selectedBank = foundBank.name;
+      currentStep = 2; // Move directly to KYC if bank matches
+    }
+  }
 
   const updateUI = () => {
     const stepData = s.stepsData[currentStep - 1];
@@ -347,7 +357,7 @@ export function renderBookingFlow(containerId, lang = 'hinglish', preSelectedBan
  */
 function showSuccessRoadmap(container, strings) {
   container.innerHTML = `
-    <div class="glass" style="background: white; border-radius: var(--radius-lg); padding: 32px; width: 100%; max-width: 440px; box-shadow: var(--shadow-xl); margin: 40px auto; text-align: center; animation: slideUp 0.5s ease-out;">
+    <div class="glass" style="background: white; border-radius: var(--radius-lg); padding: 32px; width: 90%; max-width: 440px; box-shadow: var(--shadow-xl); margin: 40px auto; text-align: center; animation: slideUp 0.5s ease-out;">
       <div style="font-size: 4rem; margin-bottom: 24px;">🎊</div>
       <h2 style="font-size: 1.8rem; color: var(--color-primary); margin-bottom: 8px;">${strings.title}</h2>
       <p style="color: var(--color-text-muted); margin-bottom: 32px;">${strings.subtitle}</p>
